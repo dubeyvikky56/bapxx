@@ -30,7 +30,7 @@ public class Assessment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "course_id", nullable = false)
     @NotNull(message = "Course is required")
     private Course course;
@@ -42,6 +42,9 @@ public class Assessment {
     
     @Column(name = "description", columnDefinition = "TEXT")
     private String description;
+
+    @Column(name = "learning_outcome", columnDefinition = "TEXT")
+    private String learningOutcome;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
